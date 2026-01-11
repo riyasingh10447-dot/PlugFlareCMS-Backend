@@ -1,0 +1,44 @@
+datasource db {
+  provider = "mysql"
+   url      = env("DATABASE_URL")
+}
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Article {
+  id              Int       @id @default(autoincrement())
+  title           String
+  slug            String    @unique
+  metaKeyword     String?
+  metaDescription String?
+  body            String    @db.Text   // ← यहाँ change करें
+  imageUrl        String?
+  category        Category
+  contentType     ContentType
+  createdAt       DateTime  @default(now())
+}
+
+enum Category {
+ EV_CHARGING_GUIDES
+    EV_CHARGERS
+    INSTALLATION_SETUP
+    EV_NEWS_UPDATES
+    SMART_CHARGING
+   BUSINESS_SOLUTIONS
+    SUSTAINABILITY
+    PLUGFLARE_UPDATES
+}
+
+enum ContentType {
+  ARTICLE
+  NEWS
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password_hash String
+  role          String   @default("editor")
+  createdAt     DateTime @default(now())
+}
